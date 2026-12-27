@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="utf-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title Planets | HubSpot
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        main.page
+            header.page-header
+                h1 Planets
+                a.add-link(href="/update-cobj") Add to this table
+            if error
+                p.error(role="alert")= error
+            else
+                .table-wrapper
+                    table
+                        thead
+                            tr
+                                th(scope="col") Name
+                                th(scope="col") Diameter (km)
+                                th(scope="col") Mass (Earth = 1)
+                        tbody
+                            each planet in planets
+                                tr
+                                    td= planet.name
+                                    td= planet.diameter
+                                    td= planet.mass

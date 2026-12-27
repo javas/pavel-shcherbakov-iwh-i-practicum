@@ -1,58 +1,98 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+* {
+    box-sizing: border-box;
+}
 
-body, * {
-    font-family: 'Roboto', sans-serif;
+body {
     margin: 0;
-    padding: 0;
+    color: #33475b;
+    background: #f5f8fa;
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    width: min(960px, calc(100% - 2rem));
+    margin: 3rem auto;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 h1 {
-    margin: 1rem;
+    margin: 0;
+    color: #213343;
+    font-size: 2rem;
 }
 
-.cards {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
+.add-link {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border-radius: 4px;
+    background: #ff7a59;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.card {
-    flex-basis: 31%;
-    margin: 1rem 0.4rem;
-    padding: 1rem 0.4rem 2.5rem 0.4rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+.add-link:hover {
+    background: #f25433;
 }
 
-.card__email {
-    font-size: 1rem;
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(33 51 67 / 8%);
 }
 
-.form-wrapper {
-    font-size: 18px;
-    max-width: 768px;
-    margin: 2rem auto;
-    padding: 2rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
 }
 
-label, input {
-    margin-top: 5px;
-    display: block;
-    font-size: inherit;
+th,
+td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #eaf0f6;
 }
 
-input[type="text"] {
-    padding: .25rem;
+th {
+    background: #f5f8fa;
+    color: #516f90;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
-input[type="submit"] {
-    background-color: lightgrey;
-    border: none;
-    padding: .375rem 1rem;
-    margin-top: 10px;
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.error {
+    padding: 1rem;
+    border: 1px solid #f4c7c3;
+    border-radius: 4px;
+    background: #fff3f2;
+    color: #8a1f11;
+}
+
+@media (max-width: 600px) {
+    .page {
+        margin: 1.5rem auto;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
