@@ -13,8 +13,7 @@ function getAuthHeaders() {
     return { Authorization: `Bearer ${serviceKey}` };
 }
 
-async function getPlanets() {
-    const headers = getAuthHeaders();
+async function getPlanetPropertyNames(headers) {
     const schemaResponse = await hubspotApi.get(`/crm/v3/schemas/${OBJECT_TYPE_ID}`, { headers });
     const definitions = schemaResponse.data.properties || [];
     const properties = {};
@@ -29,6 +28,12 @@ async function getPlanets() {
         properties[label] = definition.name;
     }
 
+    return properties;
+}
+
+async function getPlanets() {
+    const headers = getAuthHeaders();
+    const properties = await getPlanetPropertyNames(headers);
     const results = [];
     let after;
 
@@ -53,4 +58,19 @@ async function getPlanets() {
     }));
 }
 
-module.exports = { getPlanets };
+async function createPlanet({ name, diameter, mass }) {
+    const headers = getAuthHeaders();
+    const properties = await getPlanetPropertyNames(headers);
+
+    const response = await hubspotApi.post(`/crm/v3/objects/${OBJECT_TYPE_ID}`, {
+        properties: {
+            [properties.Name]: name,
+            [properties.Diameter]: String(diameter),
+            [properties.Mass]: String(mass)
+        }
+    }, { headers });
+
+    return response.data;
+}
+
+module.exports = { createPlanet, getPlanets };

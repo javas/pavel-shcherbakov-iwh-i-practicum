@@ -42,6 +42,56 @@ h1 {
     background: #f25433;
 }
 
+.add-link--secondary {
+    background: #516f90;
+}
+
+.add-link--secondary:hover {
+    background: #33475b;
+}
+
+.form-wrapper {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 640px;
+    padding: 1.5rem;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(33 51 67 / 8%);
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #b6c7d6;
+    border-radius: 4px;
+    color: inherit;
+    font: inherit;
+}
+
+.submit-button {
+    justify-self: start;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 4px;
+    background: #ff7a59;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.submit-button:hover {
+    background: #f25433;
+}
+
 .table-wrapper {
     overflow-x: auto;
     border: 1px solid #dfe3eb;

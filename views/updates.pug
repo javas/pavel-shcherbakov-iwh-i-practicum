@@ -1,0 +1,25 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="utf-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title= title
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        main.page
+            header.page-header
+                h1 Add a planet
+                a.add-link.add-link--secondary(href="/") Return to the homepage
+            if error
+                p.error(role="alert")= error
+            form.form-wrapper(action="/update-cobj" method="post")
+                .form-field
+                    label(for="name") Name
+                    input#name(type="text" name="name" value=values.name required)
+                .form-field
+                    label(for="diameter") Diameter (km)
+                    input#diameter(type="number" name="diameter" value=values.diameter min="0.00000000000000000001" step="any" required)
+                .form-field
+                    label(for="mass") Mass (Earth = 1)
+                    input#mass(type="number" name="mass" value=values.mass min="0.00000000000000000001" step="any" required)
+                button.submit-button(type="submit") Create planet

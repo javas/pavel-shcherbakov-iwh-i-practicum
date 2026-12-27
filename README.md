@@ -32,3 +32,5 @@ ___
 Install dependencies with `npm install`, then start the app with `node index.js`.
 The homepage loads the Planets schema and records from HubSpot. Set
 `HUBSPOT_SERVICE_KEY` in the ignored `.env` file before starting the app.
+Use `/update-cobj` to submit a new planet; valid submissions are created in
+HubSpot and redirect back to the refreshed homepage.
