@@ -3,6 +3,7 @@ const axios = require('axios');
 const API_BASE_URL = process.env.HUBSPOT_API_BASE_URL || 'https://api.hubapi.com';
 const OBJECT_TYPE_ID = process.env.HUBSPOT_OBJECT_TYPE_ID || '2-259026245';
 const hubspotApi = axios.create({ baseURL: API_BASE_URL });
+let propertyNamesPromise;
 
 function getAuthHeaders() {
     const serviceKey = process.env.HUBSPOT_SERVICE_KEY;
@@ -14,21 +15,32 @@ function getAuthHeaders() {
 }
 
 async function getPlanetPropertyNames(headers) {
-    const schemaResponse = await hubspotApi.get(`/crm/v3/schemas/${OBJECT_TYPE_ID}`, { headers });
-    const definitions = schemaResponse.data.properties || [];
-    const properties = {};
+    if (!propertyNamesPromise) {
+        propertyNamesPromise = hubspotApi
+            .get(`/crm-object-schemas/v3/schemas/${OBJECT_TYPE_ID}`, { headers })
+            .then(response => {
+                const definitions = response.data.properties || [];
+                const properties = {};
 
-    for (const label of ['Name', 'Diameter', 'Mass']) {
-        const definition = definitions.find(
-            property => property.label.toLowerCase() === label.toLowerCase()
-        );
-        if (!definition) {
-            throw new Error(`HubSpot schema is missing the ${label} property`);
+                for (const label of ['Name', 'Diameter', 'Mass']) {
+                    const definition = definitions.find(
+                        property => property.label.toLowerCase() === label.toLowerCase()
+                    );
+                    if (!definition) {
+                        throw new Error(`HubSpot schema is missing the ${label} property`);
+                    }
+                    properties[label] = definition.name;
+                }
+
+                return properties;
+            })
+            .catch(error => {
+                propertyNamesPromise = undefined;
+                throw error;
+            });
         }
-        properties[label] = definition.name;
-    }
 
-    return properties;
+    return propertyNamesPromise;
 }
 
 async function getPlanets() {
@@ -65,8 +77,8 @@ async function createPlanet({ name, diameter, mass }) {
     const response = await hubspotApi.post(`/crm/v3/objects/${OBJECT_TYPE_ID}`, {
         properties: {
             [properties.Name]: name,
-            [properties.Diameter]: String(diameter),
-            [properties.Mass]: String(mass)
+            [properties.Diameter]: diameter,
+            [properties.Mass]: mass
         }
     }, { headers });
 

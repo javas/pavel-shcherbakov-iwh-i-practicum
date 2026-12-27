@@ -75,5 +75,9 @@ app.post('/update-cobj', async (req, res) => {
     }
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`Listening on http://localhost:${port}`));
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => console.log(`Listening on http://localhost:${port}`));
+}
+
+module.exports = app;

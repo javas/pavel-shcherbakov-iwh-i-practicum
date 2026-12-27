@@ -27,10 +27,52 @@ ___
 - You must have at least two new routes in your index.js file and one new pug template for the homepage.
 - You must create a developer test account and link to it in your README.md file. Submissions that do not meet this requirement will not be considered.
 
-## Run locally
+## Install and configure
 
-Install dependencies with `npm install`, then start the app with `node index.js`.
-The homepage loads the Planets schema and records from HubSpot. Set
-`HUBSPOT_SERVICE_KEY` in the ignored `.env` file before starting the app.
-Use `/update-cobj` to submit a new planet; valid submissions are created in
-HubSpot and redirect back to the refreshed homepage.
+Install the project dependencies:
+
+```sh
+npm install
+```
+
+Create or update the local `.env` file with the Service Key for the HubSpot
+account:
+
+```text
+HUBSPOT_SERVICE_KEY=your_service_key
+```
+
+The key is loaded by dotenv and sent from the server as a Bearer token. It is
+not rendered into HTML or sent to browser JavaScript. Keep `.env` private; it
+is excluded by `.gitignore`, and credentials must never be committed.
+
+## Run
+
+```sh
+node index.js
+```
+
+The application listens on port `3000` by default. Set `PORT` to use another
+port. Run the automated route and integration tests with:
+
+```sh
+npm test
+```
+
+## Application routes
+
+- `GET /` retrieves all Planets records from HubSpot and renders
+  `views/homepage.pug`.
+- `GET /update-cobj` renders the new-planet form in `views/updates.pug`.
+- `POST /update-cobj` validates submitted values, creates a HubSpot record,
+  and redirects to `/` after success.
+
+The server uses the CRM schema API to resolve the Name, Diameter, and Mass
+property internal names. It then uses the CRM objects API to retrieve records
+with pagination or create a record. API errors are logged by status only and
+shown to the user as safe, actionable messages.
+
+## HubSpot schema
+
+The Planets schema uses the `name` string property and the `diameter` and
+`mass` number properties. The object schema is associated with Contacts.
